@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Acessórios Masculinos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ee;
+    --surface: #ffffff;
+    --dark: #141210;
+    --mid: #3a3530;
+    --muted: #8c8680;
+    --accent: #b8960c;
+    --accent2: #d4a80e;
+    --border: #e0dbd4;
+    --r: 4px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw; height: 68px;
+    background: var(--dark);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700; font-size: 1.6rem;
+    letter-spacing: .12em; color: #fff;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: rgba(255,255,255,.55); text-decoration: none;
+    font-size: .82rem; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .icon-btn {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,.6); font-size: 1.1rem;
+    transition: color .2s; padding: 4px;
+    position: relative;
+  }
+  .icon-btn:hover { color: #fff; }
+  .cart-count {
+    position: absolute; top: -4px; right: -6px;
+    background: var(--accent); color: var(--dark);
+    font-size: .6rem; font-weight: 700;
+    width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .hero-left {
+    background: var(--dark);
+    padding: 80px 6vw 80px 6vw;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: 'NOIR';
+    position: absolute; bottom: -40px; left: -10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11rem; font-weight: 700;
+    color: rgba(255,255,255,.03);
+    letter-spacing: .1em; pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: .75rem;
+    font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    font-weight: 600; line-height: 1.1;
+    color: #fff; letter-spacing: -.01em;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    color: rgba(255,255,255,.45);
+    font-size: .92rem; line-height: 1.75;
+    max-width: 360px; margin-bottom: 36px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--dark);
+    font-family: 'Outfit', sans-serif; font-weight: 600;
+    font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: 14px 30px; border: none;
+    cursor: pointer; transition: background .2s, transform .2s;
+    width: fit-content;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateX(3px); }
+  .hero-right {
+    background: #1e1b17;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px; position: relative; overflow: hidden;
+  }
+  .hero-img-placeholder {
+    width: 100%; max-width: 380px; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #2a2520 0%, #1a1710 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px; border: 1px solid rgba(255,255,255,.06);
+    position: relative;
+  }
+  .hero-img-emoji { font-size: 5rem; opacity: .7; }
+  .hero-badge {
+    position: absolute; bottom: 24px; right: 24px;
+    background: var(--accent); padding: 10px 16px;
+    font-weight: 700; font-size: .78rem;
+    letter-spacing: .06em; color: var(--dark);
+  }
+
+  /* STRIPE */
+  .stripe {
+    background: var(--accent); padding: 12px 6vw;
+    display: flex; align-items: center; justify-content: center; gap: 48px;
+  }
+  .stripe-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .75rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--dark);
+    white-space: nowrap;
+  }
+
+  /* SECTIONS */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px;
+  }
+  .section-sub { color: var(--muted); font-size: .85rem; margin-bottom: 36px; }
+
+  /* CATEGORIES */
+  .categories { padding: 64px 6vw; }
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 28px 20px; cursor: pointer;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cat-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .cat-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-emoji { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+  .cat-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .cat-count { color: var(--muted); font-size: .78rem; }
+
+  /* PRODUCTS */
+  .products { padding: 16px 6vw 64px; }
+  .sec-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+  .sec-header a {
+    color: var(--accent); text-decoration: none;
+    font-size: .8rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px; transition: opacity .2s;
+  }
+  .sec-header a:hover { opacity: .7; }
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .prod-card {
+    background: var(--surface); border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    position: relative;
+  }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.1); border-color: rgba(184,150,12,.4); }
+  .prod-thumb {
+    aspect-ratio: 1; background: #f0ece6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative;
+  }
+  .prod-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--dark); color: #fff;
+    font-size: .65rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px;
+  }
+  .prod-badge.sale { background: #c0392b; }
+  .prod-badge.new  { background: var(--accent); color: var(--dark); }
+  .prod-wish {
+    position: absolute; top: 12px; right: 12px;
+    background: #fff; border: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: .95rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    transition: transform .2s;
+  }
+  .prod-wish:hover { transform: scale(1.15); }
+  .prod-body { padding: 16px; }
+  .prod-cat { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 5px; }
+  .prod-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+  .prod-stars { color: var(--accent); font-size: .8rem; margin-bottom: 12px; }
+  .prod-stars span { color: var(--muted); font-size: .75rem; margin-left: 4px; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .prod-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; }
+  .prod-price-old { color: var(--muted); font-size: .8rem; text-decoration: line-through; margin-right: 6px; }
+  .btn-add {
+    background: var(--dark); color: #fff; border: none; cursor: pointer;
+    font-family: 'Outfit', sans-serif; font-size: .75rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; padding: 9px 16px;
+    transition: background .2s;
+  }
+  .btn-add:hover { background: var(--accent); color: var(--dark); }
+
+  /* BANNER */
+  .banner {
+    margin: 0 6vw 64px; background: var(--dark);
+    padding: 56px 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 32px; position: relative; overflow: hidden;
+  }
+  .banner::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,150,12,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .banner-text { flex: 1; }
+  .banner-tag { color: var(--accent); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+  .banner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; color: #fff; line-height: 1.15; margin-bottom: 16px; }
+  .banner p { color: rgba(255,255,255,.45); font-size: .9rem; line-height: 1.7; max-width: 380px; }
+  .banner-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+  .banner-stat { text-align: right; }
+  .banner-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .banner-stat-label { color: rgba(255,255,255,.4); font-size: .78rem; }
+  .btn-outline-light {
+    background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.25);
+    font-family: 'Outfit', sans-serif; font-size: .78rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; padding: 12px 24px; cursor: pointer;
+    transition: border-color .2s, background .2s; margin-top: 8px;
+  }
+  .btn-outline-light:hover { border-color: var(--accent); background: rgba(184,150,12,.08); color: var(--accent); }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 48px 6vw 28px; color: rgba(255,255,255,.4); }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px;
+    padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 28px;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: #fff; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+  .footer-logo span { color: var(--accent); }
+  .footer-desc { font-size: .83rem; line-height: 1.7; max-width: 240px; }
+  .footer-col h4 { color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col a { display: block; color: rgba(255,255,255,.38); text-decoration: none; font-size: .83rem; margin-bottom: 9px; transition: color .2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: .78rem; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .banner { flex-direction: column; }
+    .nav-links { display: none; }
+    .stripe { gap: 24px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">N<span>O</span>IR</div>
+  <div class="nav-links">
+    <a href="#" class="active">Início</a>
+    <a href="#">Relógios</a>
+    <a href="#">Carteiras</a>
+    <a href="#">Cintos</a>
+    <a href="#">Óculos</a>
+    <a href="#">Coleções</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn">🔍</button>
+    <button class="icon-btn">♡</button>
+    <button class="icon-btn">
+      🛍
+      <span class="cart-count">3</span>
+    </button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Nova coleção 2025</div>
+    <h1>Estilo que fala por você</h1>
+    <p>Acessórios masculinos premium selecionados para homens que valorizam qualidade, detalhe e autenticidade.</p>
+    <button class="btn-primary">
+      Ver coleção
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <span class="hero-img-emoji">⌚</span>
+      <span style="color:rgba(255,255,255,.25);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">Lookbook 2025</span>
+      <div class="hero-badge">A partir de R$ 89</div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe">
+  <div class="stripe-item">✦ Frete grátis acima de R$ 299</div>
+  <div class="stripe-item">✦ Troca gratuita em 30 dias</div>
+  <div class="stripe-item">✦ Garantia de 1 ano</div>
+  <div class="stripe-item">✦ Pagamento parcelado</div>
+</div>
+
+<section class="categories">
+  <div class="section-title">Categorias</div>
+  <div class="section-sub">Explore por tipo de acessório</div>
+  <div class="cat-grid">
+    <div class="cat-card"><span class="cat-emoji">⌚</span><div class="cat-name">Relógios</div><div class="cat-count">48 produtos</div></div>
+    <div class="cat-card"><span class="cat-emoji">👜</span><div class="cat-name">Carteiras</div><div class="cat-count">32 produtos</div></div>
+    <div class="cat-card"><span class="cat-emoji">🕶️</span><div class="cat-name">Óculos</div><div class="cat-count">27 produtos</div></div>
+    <div class="cat-card"><span class="cat-emoji">🎩</span><div class="cat-name">Bonés & Chapéus</div><div class="cat-count">19 produtos</div></div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="sec-header">
+    <div>
+      <div class="section-title">Mais vendidos</div>
+      <div class="section-sub">Os favoritos dos nossos clientes</div>
+    </div>
+    <a href="#">Ver todos →</a>
+  </div>
+  <div class="prod-grid">
+
+    <div class="prod-card">
+      <div class="prod-thumb">⌚<span class="prod-badge new">Novo</span><button class="prod-wish">♡</button></div>
+      <div class="prod-body">
+        <div class="prod-cat">Relógios</div>
+        <div class="prod-name">Relógio Minimalista Preto</div>
+        <div class="prod-stars">★★★★★ <span>(124)</span></div>
+      </div>
+      <div class="prod-footer"><div class="prod-price">R$ 349</div><button class="btn-add">+ Carrinho</button></div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-thumb" style="background:#e8e0d4;">👜<span class="prod-badge sale">-20%</span><button class="prod-wish">♡</button></div>
+      <div class="prod-body">
+        <div class="prod-cat">Carteiras</div>
+        <div class="prod-name">Carteira Slim Couro Legítimo</div>
+        <div class="prod-stars">★★★★☆ <span>(87)</span></div>
+      </div>
+      <div class="prod-footer"><div class="prod-price"><span class="prod-price-old">R$ 189</span>R$ 149</div><button class="btn-add">+ Carrinho</button></div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-thumb" style="background:#dde8ee;">🕶️<button class="prod-wish">♡</button></div>
+      <div class="prod-body">
+        <div class="prod-cat">Óculos</div>
+        <div class="prod-name">Óculos Aviador Dourado</div>
+        <div class="prod-stars">★★★★★ <span>(203)</span></div>
+      </div>
+      <div class="prod-footer"><div class="prod-price">R$ 229</div><button class="btn-add">+ Carrinho</button></div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-thumb" style="background:#e4ddd6;">🧣<span class="prod-badge new">Novo</span><button class="prod-wish">♡</button></div>
+      <div class="prod-body">
+        <div class="prod-cat">Cintos</div>
+        <div class="prod-name">Cinto Couro Premium Fivela Dourada</div>
+        <div class="prod-stars">★★★★☆ <span>(56)</span></div>
+      </div>
+      <div class="prod-footer"><div class="prod-price">R$ 189</div><button class="btn-add">+ Carrinho</button></div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-thumb" style="background:#e6e6e0;">🎩<span class="prod-badge sale">-15%</span><button class="prod-wish">♡</button></div>
+      <div class="prod-body">
+        <div class="prod-cat">Bonés & Chapéus</div>
+        <div class="prod-name">Boné Estruturado Clássico</div>
+        <div class="prod-stars">★★★★★ <span>(311)</span></div>
+      </div>
+      <div class="prod-footer"><div class="prod-price"><span class="prod-price-old">R$ 129</span>R$ 109</div><button class="btn-add">+ Carrinho</button></div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-thumb" style="background:#e8e2d8;">⌚<button class="prod-wish">♡</button></div>
+      <div class="prod-body">
+        <div class="prod-cat">Relógios</div>
+        <div class="prod-name">Relógio Cronógrafo Marrom</div>
+        <div class="prod-stars">★★★★☆ <span>(74)</span></div>
+      </div>
+      <div class="prod-footer"><div class="prod-price">R$ 489</div><button class="btn-add">+ Carrinho</button></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="banner">
+  <div class="banner-text">
+    <div class="banner-tag">✦ Programa de fidelidade</div>
+    <h2>Compre mais,<br>ganhe mais</h2>
+    <p>Acumule pontos a cada compra e troque por descontos exclusivos. Quanto mais você compra, maiores os benefícios.</p>
+    <button class="btn-outline-light">Saiba mais</button>
+  </div>
+  <div class="banner-right">
+    <div class="banner-stat"><div class="banner-stat-num">+12k</div><div class="banner-stat-label">clientes satisfeitos</div></div>
+    <div class="banner-stat"><div class="banner-stat-num">4.9★</div><div class="banner-stat-label">avaliação média</div></div>
+    <div class="banner-stat"><div class="banner-stat-num">98%</div><div class="banner-stat-label">recomendam a loja</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">N<span>O</span>IR</div>
+      <div class="footer-desc">Acessórios masculinos premium para quem valoriza estilo e qualidade no dia a dia.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Produtos</h4>
+      <a href="#">Relógios</a><a href="#">Carteiras</a><a href="#">Cintos</a><a href="#">Óculos</a><a href="#">Bonés</a>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <a href="#">Central de ajuda</a><a href="#">Trocas e devoluções</a><a href="#">Rastrear pedido</a><a href="#">Fale conosco</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#">Sobre nós</a><a href="#">Blog</a><a href="#">Trabalhe conosco</a><a href="#">Privacidade</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NOIR. Todos os direitos reservados.</span>
+    <span>Feito com ♡ para homens de estilo</span>
+  </div>
+</footer>
+
+</body>
+</html>

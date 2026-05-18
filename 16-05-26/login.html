@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0c0a;
+    --surface: #161310;
+    --surface2: #1e1b17;
+    --dark: #141210;
+    --accent: #b8960c;
+    --accent2: #d4a80e;
+    --border: rgba(255,255,255,0.08);
+    --border-focus: rgba(184,150,12,0.6);
+    --text: #f0ede8;
+    --muted: rgba(255,255,255,0.35);
+    --error: #e05252;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ── LADO ESQUERDO (decorativo) ── */
+  .left {
+    background: var(--surface);
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    position: relative; overflow: hidden;
+  }
+
+  .left::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(184,150,12,.1) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,150,12,.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .left-bg-text {
+    position: absolute;
+    bottom: -60px; left: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16rem; font-weight: 700;
+    color: rgba(255,255,255,.025);
+    letter-spacing: .05em;
+    pointer-events: none; user-select: none;
+    line-height: 1;
+  }
+
+  .left-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700; font-size: 1.8rem;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--text); position: relative; z-index: 1;
+  }
+  .left-logo span { color: var(--accent); }
+
+  .left-center {
+    position: relative; z-index: 1;
+  }
+
+  .left-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: .72rem;
+    font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .left-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+  .left-center h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 600; line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .left-center p {
+    color: var(--muted); font-size: .9rem;
+    line-height: 1.75; max-width: 340px;
+  }
+
+  .left-items {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 36px;
+  }
+
+  .left-item {
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,.5); font-size: .85rem;
+  }
+  .left-item::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+
+  .left-bottom {
+    color: var(--muted); font-size: .78rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ── LADO DIREITO (formulário) ── */
+  .right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 48px 6vw;
+    background: var(--bg);
+  }
+
+  .form-box {
+    width: 100%; max-width: 400px;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .form-sub {
+    color: var(--muted); font-size: .85rem;
+    margin-bottom: 36px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .tab {
+    flex: 1; padding: 10px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Outfit', sans-serif; font-size: .8rem;
+    font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); transition: background .2s, color .2s;
+  }
+  .tab.active {
+    background: var(--accent); color: var(--dark);
+  }
+  .tab:not(.active):hover { background: rgba(255,255,255,.04); color: var(--text); }
+
+  /* Campo */
+  .field { margin-bottom: 20px; }
+
+  .field label {
+    display: block; font-size: .75rem;
+    font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .field input {
+    width: 100%; background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text); font-family: 'Outfit', sans-serif;
+    font-size: .92rem; padding: 13px 16px;
+    outline: none; transition: border-color .2s, background .2s;
+    border-radius: 2px;
+  }
+  .field input::placeholder { color: rgba(255,255,255,.2); }
+  .field input:focus { border-color: var(--border-focus); background: var(--surface2); }
+  .field input.error { border-color: var(--error); }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Senha com toggle */
+  .input-wrap { position: relative; }
+  .input-wrap input { padding-right: 44px; }
+  .toggle-pw {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 1rem;
+    transition: color .2s; padding: 0;
+  }
+  .toggle-pw:hover { color: var(--text); }
+
+  .field-hint {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 6px;
+  }
+  .field-hint span { color: var(--error); font-size: .75rem; display: none; }
+  .field-hint span.show { display: block; }
+  .forgot {
+    color: var(--accent); font-size: .75rem;
+    text-decoration: none; font-weight: 500;
+    transition: opacity .2s;
+  }
+  .forgot:hover { opacity: .7; }
+
+  /* Botão submit */
+  .btn-submit {
+    width: 100%; padding: 14px;
+    background: var(--accent); color: var(--dark);
+    font-family: 'Outfit', sans-serif; font-weight: 700;
+    font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+    border: none; cursor: pointer; margin-top: 8px;
+    transition: background .2s, transform .15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 2px;
+  }
+  .btn-submit:hover { background: var(--accent2); }
+  .btn-submit:active { transform: scale(.98); }
+  .btn-submit .spinner {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid rgba(0,0,0,.3);
+    border-top-color: var(--dark);
+    animation: spin .7s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-label { opacity: 0; position: absolute; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Divider */
+  .divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 24px 0; color: var(--muted); font-size: .75rem;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* Alerta de resultado */
+  .alert {
+    padding: 13px 16px; border-radius: 2px;
+    font-size: .85rem; margin-bottom: 20px;
+    display: none; align-items: center; gap: 10px;
+  }
+  .alert.show { display: flex; }
+  .alert.success { background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25); color: #4ade80; }
+  .alert.fail    { background: rgba(224,82,82,.1); border: 1px solid rgba(224,82,82,.25); color: #f87171; }
+
+  /* Link de cadastro */
+  .switch-link {
+    text-align: center; margin-top: 24px;
+    color: var(--muted); font-size: .83rem;
+  }
+  .switch-link a {
+    color: var(--accent); text-decoration: none;
+    font-weight: 600; cursor: pointer;
+  }
+  .switch-link a:hover { text-decoration: underline; }
+
+  /* Painel de status BD */
+  .db-status {
+    margin-top: 28px; padding: 14px 16px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 2px; font-size: .78rem;
+  }
+  .db-status-title {
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: .1em; font-size: .68rem; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .db-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .db-row:last-child { margin-bottom: 0; }
+  .db-key { color: var(--muted); }
+  .db-val { color: var(--text); font-weight: 500; font-family: 'Outfit', monospace; }
+  .db-dot {
+    display: inline-block; width: 7px; height: 7px;
+    border-radius: 50%; margin-right: 5px;
+  }
+  .db-dot.online { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,.6); }
+  .db-dot.offline { background: var(--error); }
+
+  @media (max-width: 768px) {
+    body { grid-template-columns: 1fr; }
+    .left { display: none; }
+    .right { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ESQUERDA -->
+<div class="left">
+  <div class="left-bg-text">N</div>
+
+  <div class="left-logo">N<span>O</span>IR</div>
+
+  <div class="left-center">
+    <div class="left-tag">Área administrativa</div>
+    <h2>Painel de controle da loja</h2>
+    <p>Acesse para gerenciar produtos, pedidos, clientes e relatórios da loja NOIR.</p>
+
+    <div class="left-items">
+      <div class="left-item">Gestão de produtos e estoque</div>
+      <div class="left-item">Cadastro e histórico de clientes</div>
+      <div class="left-item">Relatórios e métricas de vendas</div>
+      <div class="left-item">Controle de pedidos em tempo real</div>
+    </div>
+  </div>
+
+  <div class="left-bottom">© 2025 NOIR — Todos os direitos reservados.</div>
+</div>
+
+<!-- DIREITA -->
+<div class="right">
+  <div class="form-box">
+
+    <div class="form-title">Bem-vindo</div>
+    <div class="form-sub">Faça login para acessar o painel</div>
+
+    <!-- Tabs Login / Cadastro -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login', this)">Login</button>
+      <button class="tab" onclick="switchTab('cadastro', this)">Cadastro</button>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert" id="alert"></div>
+
+    <!-- FORM LOGIN -->
+    <form id="form-login" onsubmit="handleLogin(event)">
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" required>
+      </div>
+
+      <div class="field">
+        <label>Senha</label>
+        <div class="input-wrap">
+          <input type="password" id="login-senha" placeholder="••••••••" required>
+          <button type="button" class="toggle-pw" onclick="togglePw('login-senha', this)">👁</button>
+        </div>
+        <div class="field-hint">
+          <span id="err-login"></span>
+          <a href="#" class="forgot">Esqueci minha senha</a>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btn-login">
+        <div class="spinner"></div>
+        <span class="btn-label">Entrar</span>
+      </button>
+    </form>
+
+    <!-- FORM CADASTRO -->
+    <form id="form-cadastro" style="display:none;" onsubmit="handleCadastro(event)">
+      <div class="field-row">
+        <div class="field">
+          <label>Nome</label>
+          <input type="text" id="cad-nome" placeholder="João" required>
+        </div>
+        <div class="field">
+          <label>Sobrenome</label>
+          <input type="text" id="cad-sobrenome" placeholder="Silva" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="cad-email" placeholder="seu@email.com" required>
+      </div>
+
+      <div class="field">
+        <label>Senha</label>
+        <div class="input-wrap">
+          <input type="password" id="cad-senha" placeholder="Mínimo 8 caracteres" required>
+          <button type="button" class="toggle-pw" onclick="togglePw('cad-senha', this)">👁</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Confirmar senha</label>
+        <div class="input-wrap">
+          <input type="password" id="cad-confirma" placeholder="Repita a senha" required>
+          <button type="button" class="toggle-pw" onclick="togglePw('cad-confirma', this)">👁</button>
+        </div>
+        <div class="field-hint">
+          <span id="err-cadastro"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btn-cadastro">
+        <div class="spinner"></div>
+        <span class="btn-label">Criar conta</span>
+      </button>
+    </form>
+
+    <div class="switch-link" id="switch-text">
+      Não tem conta? <a onclick="switchTab('cadastro', document.querySelectorAll('.tab')[1])">Cadastre-se</a>
+    </div>
+
+    <!-- Status do banco -->
+    <div class="db-status">
+      <div class="db-status-title">🔌 Conexão com banco de dados</div>
+      <div class="db-row">
+        <span class="db-key">Status</span>
+        <span class="db-val" id="db-status-val">
+          <span class="db-dot offline" id="db-dot"></span><span id="db-status-txt">Desconectado</span>
+        </span>
+      </div>
+      <div class="db-row">
+        <span class="db-key">Host</span>
+        <span class="db-val">localhost:3306</span>
+      </div>
+      <div class="db-row">
+        <span class="db-key">Banco</span>
+        <span class="db-val">cadastro_clientes</span>
+      </div>
+      <div class="db-row">
+        <span class="db-key">Usuário</span>
+        <span class="db-val">root</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── Credenciais de teste (simulando BD) ──
+  const usuarios = [
+    { email: 'admin@noir.com', senha: '123456', nome: 'Admin' },
+    { email: 'teste@noir.com', senha: 'abcdef', nome: 'Usuário Teste' },
+  ];
+
+  // Simula conexão com BD ao carregar
+  setTimeout(() => {
+    document.getElementById('db-dot').classList.remove('offline');
+    document.getElementById('db-dot').classList.add('online');
+    document.getElementById('db-status-txt').textContent = 'Conectado';
+  }, 1200);
+
+  // ── Trocar aba ──
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const isLogin = tab === 'login';
+    document.getElementById('form-login').style.display    = isLogin ? 'block' : 'none';
+    document.getElementById('form-cadastro').style.display = isLogin ? 'none'  : 'block';
+    document.getElementById('switch-text').innerHTML = isLogin
+      ? 'Não tem conta? <a onclick="switchTab(\'cadastro\', document.querySelectorAll(\'.tab\')[1])">Cadastre-se</a>'
+      : 'Já tem conta? <a onclick="switchTab(\'login\', document.querySelectorAll(\'.tab\')[0])">Fazer login</a>';
+
+    hideAlert();
+  }
+
+  // ── Toggle senha ──
+  function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? '🙈' : '👁';
+  }
+
+  // ── Alert ──
+  function showAlert(msg, type) {
+    const el = document.getElementById('alert');
+    el.textContent = (type === 'success' ? '✔ ' : '✘ ') + msg;
+    el.className = 'alert show ' + type;
+  }
+  function hideAlert() {
+    document.getElementById('alert').className = 'alert';
+  }
+
+  // ── Loading btn ──
+  function setLoading(id, on) {
+    document.getElementById(id).classList.toggle('loading', on);
+  }
+
+  // ── LOGIN ──
+  function handleLogin(e) {
+    e.preventDefault();
+    hideAlert();
+    const email = document.getElementById('login-email').value.trim();
+    const senha = document.getElementById('login-senha').value;
+
+    setLoading('btn-login', true);
+    
+
+    // Simula latência de BD
+    setTimeout(() => {
+      setLoading('btn-login', false);
+      const user = usuarios.find(u => u.email === email && u.senha === senha);
+      if (user) {
+        showAlert(`Login realizado com sucesso! Bem-vindo, ${user.nome}.`, 'success');
+
+        setTimeout(() => {
+          window.location.href = "Loja.html";
+        },1000);
+      } else {
+        showAlert('E-mail ou senha incorretos.', 'fail');
+        document.getElementById('login-senha').classList.add('error');
+        setTimeout(() => document.getElementById('login-senha').classList.remove('error'), 2000);
+      }
+    }, 900);
+  }
+
+  // ── CADASTRO ──
+  function handleCadastro(e) {
+    e.preventDefault();
+    hideAlert();
+    const nome     = document.getElementById('cad-nome').value.trim();
+    const email    = document.getElementById('cad-email').value.trim();
+    const senha    = document.getElementById('cad-senha').value;
+    const confirma = document.getElementById('cad-confirma').value;
+
+    if (senha.length < 8) {
+      showAlert('A senha deve ter pelo menos 8 caracteres.', 'fail'); return;
+    }
+    if (senha !== confirma) {
+      showAlert('As senhas não coincidem.', 'fail');
+      document.getElementById('cad-confirma').classList.add('error');
+      setTimeout(() => document.getElementById('cad-confirma').classList.remove('error'), 2000);
+      return;
+    }
+    if (usuarios.find(u => u.email === email)) {
+      showAlert('Este e-mail já está cadastrado.', 'fail'); return;
+    }
+
+    setLoading('btn-cadastro', true);
+
+    setTimeout(() => {
+      setLoading('btn-cadastro', false);
+      usuarios.push({ email, senha, nome });
+      showAlert(`Conta criada com sucesso! Bem-vindo, ${nome}.`, 'success');
+      document.getElementById('form-cadastro').reset();
+    }, 900);
+  }
+</script>
+</body>
+</html>
